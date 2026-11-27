@@ -1,514 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfólio Saulo Gabriel</title>
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
-  
-  <style>
-    /* Reset básico */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background-color: #f0f2f5;
-      color: #222;
-      line-height: 1.6;
-      scroll-behavior: smooth;
-      transition: background-color 0.3s, color 0.3s;
-    }
-
-    /* DARK MODE */
-    body.dark {
-      background-color: #121212;
-      color: #e0e0e0;
-    }
-
-    a {
-      color: #3498db;
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    a:hover {
-      color: #1d6fa5;
-    }
-
-    /* NAVBAR */
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: #fff;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      z-index: 1000;
-      transition: background-color 0.3s, color 0.3s;
-    }
-    body.dark header {
-      background: #1f1f1f;
-      box-shadow: 0 2px 5px rgba(255,255,255,0.1);
-    }
-    nav {
-      max-width: 1100px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2rem;
-    }
-    .logo {
-      font-weight: 700;
-      font-size: 1.5rem;
-      letter-spacing: 2px;
-    }
-    ul.menu {
-      list-style: none;
-      display: flex;
-      gap: 1.5rem;
-    }
-    ul.menu li {
-      font-weight: 500;
-    }
-    ul.menu li a {
-      cursor: pointer;
-    }
-
-    /* Dark mode toggle button */
-    #toggle-dark {
-      background: #3498db;
-      border: none;
-      color: white;
-      padding: 0.4rem 0.8rem;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background-color 0.3s;
-    }
-    #toggle-dark:hover {
-      background: #1d6fa5;
-    }
-
-    /* MAIN CONTAINER */
-    main {
-      max-width: 1100px;
-      margin: 100px auto 2rem;
-      padding: 0 2rem;
-    }
-
-    /* SECTIONS */
-    section {
-      margin-bottom: 4rem;
-    }
-    section h2 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      border-bottom: 3px solid #3498db;
-      display: inline-block;
-      padding-bottom: 0.2rem;
-    }
-
-    /* HOME / INTRO */
-    #home {
-      text-align: center;
-      padding: 4rem 2rem;
-      background: #3498db;
-      color: white;
-      border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
-      transition: background-color 0.3s;
-    }
-    body.dark #home {
-      background: #1d6fa5;
-      box-shadow: 0 8px 20px rgba(29, 111, 165, 0.6);
-    }
-    #home h1 {
-      font-size: 3rem;
-      margin-bottom: 0.5rem;
-      letter-spacing: 3px;
-    }
-    #home p {
-      font-size: 1.3rem;
-      font-weight: 300;
-      margin-bottom: 1.5rem;
-    }
-    #home a.button-cv {
-      display: inline-block;
-      background: white;
-      color: #3498db;
-      padding: 0.8rem 1.8rem;
-      font-weight: 700;
-      border-radius: 25px;
-      box-shadow: 0 4px 10px rgba(255,255,255,0.3);
-      transition: background-color 0.3s, color 0.3s;
-    }
-    #home a.button-cv:hover {
-      background: #1d6fa5;
-      color: white;
-      box-shadow: 0 6px 15px rgba(29, 111, 165, 0.8);
-    }
-
-    /* ABOUT */
-    #about p {
-      max-width: 700px;
-      margin: 0 auto 1.5rem;
-      font-size: 1.1rem;
-      font-weight: 400;
-      line-height: 1.5;
-    }
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-    }
-    .skill {
-      background: #3498db;
-      color: white;
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-weight: 600;
-      box-shadow: 0 4px 10px rgba(52,152,219,0.3);
-      user-select: none;
-      transition: background-color 0.3s;
-    }
-    body.dark .skill {
-      background: #1d6fa5;
-      box-shadow: 0 4px 10px rgba(29,111,165,0.5);
-    }
-
-    /* PROJECTS */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
-      gap: 2rem;
-      justify-items: center;
-    }
-    .project-card {
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-      overflow: hidden;
-      transition: transform 0.3s, box-shadow 0.3s;
-      cursor: pointer;
-      width: 320px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    body.dark .project-card {
-      background: #222;
-      box-shadow: 0 6px 15px rgba(255,255,255,0.05);
-    }
-    .project-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 25px rgba(52,152,219,0.4);
-    }
-
-    /* MOCKUP IMAGE */
-    .mockup-image {
-      width: 100%;
-      max-width: 400px;
-      margin-bottom: 1rem;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      overflow: hidden;
-    }
-
-    .mockup-image img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-    }
-
-    .project-content {
-      padding: 0 1.2rem 1.4rem;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      flex-grow: 1;
-    }
-    .project-content h3 {
-      margin-bottom: 0.6rem;
-      font-size: 1.3rem;
-      color: #3498db;
-    }
-    .project-content p {
-      flex-grow: 1;
-      font-size: 1rem;
-      color: #555;
-      margin-bottom: 1rem;
-    }
-    body.dark .project-content p {
-      color: #ccc;
-    }
-    .project-tech {
-      font-size: 0.9rem;
-      color: #888;
-      margin-bottom: 0.8rem;
-    }
-    body.dark .project-tech {
-      color: #aaa;
-    }
-    .project-links a {
-      margin-right: 1.2rem;
-      font-weight: 600;
-      color: #3498db;
-      transition: color 0.3s;
-    }
-    .project-links a:hover {
-      color: #1d6fa5;
-    }
-
-    /* EXPERIENCE */
-    .experience-list {
-      max-width: 700px;
-      margin: 0 auto;
-      list-style: none;
-    }
-    .experience-item {
-      background: white;
-      padding: 1rem 1.5rem;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-      transition: background-color 0.3s;
-    }
-    body.dark .experience-item {
-      background: #222;
-      box-shadow: 0 6px 15px rgba(255,255,255,0.05);
-    }
-    .experience-item h4 {
-      margin-bottom: 0.3rem;
-      color: #3498db;
-    }
-    .experience-item .date {
-      font-size: 0.85rem;
-      color: #777;
-      margin-bottom: 0.6rem;
-    }
-    body.dark .experience-item .date {
-      color: #aaa;
-    }
-
-    /* CONTACT */
-    form {
-      max-width: 500px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    input, textarea {
-      padding: 0.8rem 1rem;
-      border-radius: 8px;
-      border: 1.8px solid #ccc;
-      font-size: 1rem;
-      transition: border-color 0.3s;
-      font-family: inherit;
-    }
-    input:focus, textarea:focus {
-      border-color: #3498db;
-      outline: none;
-    }
-    body.dark input, body.dark textarea {
-      background: #222;
-      color: #eee;
-      border-color: #555;
-    }
-    button[type="submit"] {
-      background: #3498db;
-      border: none;
-      padding: 0.9rem;
-      color: white;
-      font-weight: 700;
-      border-radius: 25px;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-    button[type="submit"]:hover {
-      background: #1d6fa5;
-    }
-
-    /* RESPONSIVE */
-    @media(max-width: 600px) {
-      ul.menu {
-        display: none;
-      }
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfólio de Saulo Gabriel, desenvolvedor front-end de Montes Claros. Explore projetos de interfaces web e mobile, experiência e formação.">
+<title>Saulo Gabriel — Desenvolvedor Front-end</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;550;650;750&display=swap" rel="stylesheet">
+<style>
+:root { --blue:#0693C6; --white:#FCFCFF; --pink:#D83995; --ink:#081c28; --paper:var(--white); --text:var(--ink); --line:#8d9ba1; color-scheme:light }
+:root.dark { --paper:#101f29; --text:var(--white); --line:#718594; color-scheme:dark }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--text); font:400 1rem/1.55 'DM Sans',Arial,sans-serif }
+a { color:inherit; text-underline-offset:.22em }
+a:hover { text-decoration-thickness:3px }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+.wrap { width:min(1180px,90%); margin:auto }
+header,.hero { color:var(--ink); background:var(--blue) }
+nav,.navlinks,.links,.footlinks { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem }
+nav { justify-content:space-between; padding:1rem 0; border-bottom:2px solid var(--ink) }
+nav a { text-decoration:none; font-weight:750 }
+.mark { font:1.7rem 'Archivo Black',Arial,sans-serif; letter-spacing:-.08em }
+button { font:inherit; font-weight:650; color:inherit; background:transparent; border:1px solid; padding:.35rem .75rem; cursor:pointer }
+.skip { position:absolute; left:1rem; top:-100px; background:var(--white); color:var(--ink); padding:.5rem; z-index:4 }
+.skip:focus { top:.5rem }
+.hero-grid { display:grid; grid-template-columns:1.08fr 1fr; align-items:center; gap:5%; padding:clamp(3rem,7vw,7rem) 0 }
+h1,h2,h3,.cover-title { font-family:'Archivo Black','Arial Black',sans-serif; line-height:.98; letter-spacing:-.065em; margin:0 }
+h1 { font-size:clamp(4rem,8.8vw,8.5rem); text-transform:uppercase }
+h1 span { display:block; color:var(--white) }
+.role,.meta { font-weight:750; text-transform:uppercase; letter-spacing:.11em; font-size:.76rem }
+.hero p { max-width:47ch }
+.primary { display:inline-block; background:var(--ink); color:var(--white); padding:.8rem 1.15rem; text-decoration:none; font-weight:750 }
+.cover { display:block; position:relative; color:var(--white); background:var(--ink); border:3px solid var(--ink); box-shadow:10px 10px 0 var(--pink); text-decoration:none; transform:rotate(-2deg) }
+.cover-top,.cover-bottom { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.8rem 1rem }
+.cover img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-block:1px solid #53626a }
+.cover-title { font-size:clamp(2rem,5vw,4.2rem) }
+section.block { padding:clamp(3.5rem,7vw,6rem) 0 }
+h2 { font-size:clamp(2.5rem,6vw,5rem); margin-bottom:2rem }
+.project { display:grid; grid-template-columns:.85fr 1.15fr auto; align-items:center; column-gap:2rem; border-top:1px solid var(--line); padding:1.55rem 0 }
+.project h3 { font-size:clamp(1.6rem,3vw,2.7rem); margin:.45rem 0 }
+.project p,.study p { margin:.25rem 0 }
+.project a { font-weight:750 }
+.project:hover h3 { text-decoration:underline; text-decoration-color:var(--pink); text-underline-offset:.15em }
+details { padding:1rem 0; border-block:1px solid var(--line) }
+summary { cursor:pointer; font-weight:750 }
+details .links { margin:1rem 0 0 }
+.formation { border-block:3px solid var(--ink); background:var(--blue); color:var(--ink) }
+.columns { display:grid; grid-template-columns:1fr 1.35fr; gap:8% }
+.study { border-top:1px solid currentColor; padding:1rem 0 }
+.study h3 { font:750 1.35rem/1.2 'DM Sans',sans-serif; letter-spacing:-.035em }
+footer { background:var(--ink); color:var(--white); padding:3rem 0 }
+footer h2 { margin-bottom:1rem }
+.footlinks a { font-weight:750 }
+@media(max-width:760px) {
+ .hero-grid,.columns { grid-template-columns:1fr; gap:2.5rem }
+ .cover { width:min(96%,520px); margin:auto }
+ .project { grid-template-columns:1fr; gap:.55rem }
+ nav,.navlinks { gap:.75rem }
+}
+@media(max-width:440px) { nav { align-items:flex-start } .navlinks { font-size:.84rem; gap:.7rem } .wrap { width:89% } }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 </head>
 <body>
-
-  <header>
-    <nav>
-      <div class="logo">Saulo Gabriel</div>
-      <ul class="menu">
-        <li><a href="#home">Início</a></li>
-        <li><a href="#about">Sobre</a></li>
-        <li><a href="#projects">Projetos</a></li>
-        <li><a href="#experience">Experiência</a></li>
-        <li><a href="#contact">Contato</a></li>
-      </ul>
-      <button id="toggle-dark" aria-label="Alternar modo escuro">Dark Mode</button>
-    </nav>
-  </header>
-
-  <main>
-
-    <section id="home" aria-label="Introdução">
-      <h1>Saulo Gabriel</h1>
-      <p>Desenvolvedor Front-end Junior</p>
-      <a href="#" class="button-cv" download="SauloGabriel_Curriculo.pdf">Baixar Currículo</a>
-    </section>
-
-    <section id="about" aria-label="Sobre mim">
-      <h2>Sobre mim</h2>
-      <p>Olá! Sou o Saulo Gabriel, apaixonado por desenvolvimento web. Estou sempre em busca de novos desafios para crescer e criar projetos que impactem positivamente.</p>
-      <div class="skills" aria-label="Habilidades técnicas">
-        <div class="skill">HTML5</div>
-        <div class="skill">CSS3</div>
-        <div class="skill">JavaScript</div>
-        <div class="skill">Git / GitHub</div>
-        <div class="skill">React (básico)</div>
-      </div>
-    </section>
-
-    <section id="projects" aria-label="Projetos">
-      <h2>Projetos</h2>
-      <div class="projects-grid">
-
-        <!-- Projeto 1: Loja de Roupas -->
-        <article class="project-card" tabindex="0">
-          <div class="mockup-image">
-            <img src="https://i.pinimg.com/736x/5e/6b/ed/5e6bed1abbf248bfdf74ca63f481f150.jpg" alt="Projeto Loja de Roupas" />
-          </div>
-          <div class="project-content">
-            <h3>Loja de Roupas</h3>
-            <p>Site de loja de roupas com design moderno e responsivo.</p>
-            <div class="project-tech">HTML, CSS, JavaScript</div>
-            <div class="project-links">
-              <a href="https://github.com/sauloz20/urban-self" target="_blank" rel="noopener noreferrer">Código</a>
-              <a href="https://urban-self.vercel.app/" target="_blank" rel="noopener noreferrer">Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Projeto 2: Clínica Odontológica -->
-        <article class="project-card" tabindex="0">
-          <div class="mockup-image">
-            <img src="https://i.pinimg.com/1200x/ae/e2/ab/aee2ab90ba9cf6e4dd765dfeefbb4f2a.jpg" alt="Projeto Clínica Odontológica" />
-          </div>
-          <div class="project-content">
-            <h3>Clínica Odontológica</h3>
-            <p>Site institucional para clínica odontológica, com informações e contato.</p>
-            <div class="project-tech">HTML, CSS, JavaScript</div>
-            <div class="project-links">
-              <a href="https://github.com/sauloz20/clinica-odontologica" target="_blank" rel="noopener noreferrer">Código</a>
-              <a href="https://clinica-odontologica-e4ui.vercel.app/" target="_blank" rel="noopener noreferrer">Demo</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Projeto 3: Confeitaria Doce Sabor -->
-        <article class="project-card" tabindex="0">
-          <div class="mockup-image">
-            <img src="https://i.pinimg.com/736x/5e/6b/ed/5e6bed1abbf248bfdf74ca63f481f150.jpg" alt="Projeto Confeitaria Doce Sabor" />
-          </div>
-          <div class="project-content">
-            <h3>Confeitaria Doce Sabor</h3>
-            <p>Site para confeitaria, com destaque para os produtos e atendimento.</p>
-            <div class="project-tech">HTML, CSS, JavaScript</div>
-            <div class="project-links">
-              <a href="https://github.com/sauloz20/doce-sabor" target="_blank" rel="noopener noreferrer">Código</a>
-              <a href="https://doce-sabor-rose.vercel.app/" target="_blank" rel="noopener noreferrer">Demo</a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <p style="margin-top:1.5rem; text-align:center;">
-        Veja mais no meu <a href="https://github.com/sauloz20" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </p>
-    </section>
-
-    <section id="experience" aria-label="Experiência e Educação">
-      <h2>Experiência e Educação</h2>
-      <ul class="experience-list">
-        <li class="experience-item" tabindex="0">
-          <h4>Assistente na Prefeitura Municipal de Montes Claros</h4>
-          <div class="date">Jan 2024 – Fev 2025</div>
-          <p>Atuação em atividades administrativas e suporte técnico, com foco em organização e atendimento.</p>
-        </li>
-        <li class="experience-item" tabindex="0">
-          <h4>Curso de Desenvolvimento de Sistemas - Proz (2 anos)</h4>
-          <div class="date">2024 – Dez 2026 (em andamento)</div>
-          <p>Curso presencial com certificado previsto para conclusão em 2026.</p>
-        </li>
-        <li class="experience-item" tabindex="0">
-          <h4>Curso EAD de Desenvolvimento Web</h4>
-          <div class="date">Concluído</div>
-          <p>Curso online concluído com certificado, abrangendo HTML, CSS, JavaScript e mais.</p>
-        </li>
-        <li class="experience-item" tabindex="0">
-          <h4>Freelancer em Desenvolvimento Web</h4>
-          <div class="date">Desde 2024</div>
-          <p>Desenvolvimento de sites e aplicações web para clientes variados, com ênfase em HTML, CSS e JavaScript.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="contact" aria-label="Contato">
-      <h2>Contato</h2>
-      <form id="contact-form" novalidate>
-        <input type="text" id="name" name="name" placeholder="Seu nome" required aria-required="true" />
-        <input type="email" id="email" name="email" placeholder="Seu e-mail" required aria-required="true" />
-        <textarea id="message" name="message" rows="5" placeholder="Sua mensagem" required aria-required="true"></textarea>
-        <button type="submit">Enviar</button>
-        <p id="form-message" role="alert" aria-live="polite"></p>
-      </form>
-    </section>
-
-  </main>
-
-  <script>
-    // Dark mode toggle
-    const toggleBtn = document.getElementById('toggle-dark');
-    toggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-      toggleBtn.textContent = document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+<a class="skip" href="#projects">Pular para projetos</a>
+<header><nav class="wrap" aria-label="Principal"><a href="#home" class="mark" aria-label="Saulo Gabriel, início">SG.</a><div class="navlinks"><a href="#projects">Projetos</a><a href="#experience">Formação</a><a href="#contact">Contato</a><button hidden id="theme" aria-pressed="false">Tema escuro</button></div></nav></header>
+<main>
+<section id="home" class="hero"><div class="wrap hero-grid">
+<div><p class="role">Desenvolvedor front-end júnior</p><h1>Saulo<span>Gabriel</span></h1>
+<p id="about">Sou de Montes Claros, MG. Desenvolvo interfaces para web e mobile, do mapa de ocorrências da minha cidade a lojas e sistemas de atendimento.</p>
+<a class="primary" href="#projects">Explorar projetos ↓</a></div>
+<a class="cover" href="#urbs-pjcompleto"><div class="cover-top meta">Projeto em destaque <span>Montes Claros, MG</span></div>
+<img src="https://raw.githubusercontent.com/sauloz20/urbs/main/public/assets/images/journey/observe.webp" alt="Imagem da etapa Observe, da plataforma URBS">
+<div class="cover-bottom"><strong class="cover-title">URBS</strong><span>Ver projeto ↘</span></div></a>
+</div></section>
+<section class="block wrap" id="projects"><h2>Projetos selecionados</h2>
+<article class="project" id="urbs-pjcompleto">
+<div><span class="meta">Mapa colaborativo</span><h3>URBS</h3></div>
+<div><p>Em dupla, desenvolvemos uma plataforma para registrar problemas de infraestrutura em Montes Claros. Cuidei do front-end do mapa e do fluxo de registro de ocorrências.</p><small>JavaScript · Leaflet · PHP</small></div>
+<a href="https://github.com/sauloz20/urbs-pjcompleto" aria-label="Ver código de URBS">Código ↗</a>
+</article>
+<article class="project" id="deskflow">
+<div><span class="meta">Sistema de chamados</span><h3>DeskFlow</h3></div>
+<div><p>Interfaces de suporte técnico com filas de chamados e painéis que mudam conforme o perfil de quem atende.</p><small>TypeScript · Next.js</small></div>
+<a href="https://github.com/sauloz20/deskflow" aria-label="Ver código de DeskFlow">Código ↗</a>
+</article>
+<article class="project" id="imobai">
+<div><span class="meta">Portal imobiliário</span><h3>IMOBai</h3></div>
+<div><p>Do catálogo aos favoritos, o visitante explora imóveis, salva opções e acessa o concierge em uma interface com suporte a movimento reduzido.</p><small>React · TypeScript</small></div>
+<a href="https://github.com/sauloz20/imobai" aria-label="Ver código de IMOBai">Código ↗</a>
+</article>
+<article class="project" id="pixelshelf">
+<div><span class="meta">Marketplace digital</span><h3>PixelShelf</h3></div>
+<div><p>Uma vitrine de recursos digitais com busca, detalhes de produto, carrinho e biblioteca pessoal.</p><small>React · JavaScript</small></div>
+<a href="https://github.com/sauloz20/pixelshelf" aria-label="Ver código de PixelShelf">Código ↗</a>
+</article>
+<article class="project" id="batman-lego-store">
+<div><span class="meta">Aplicativo mobile</span><h3>Batman LEGO Store</h3></div>
+<div><p>Loja mobile com cadastro, login por API PHP e checkout integrado ao Mercado Pago.</p><small>React Native · Expo</small></div>
+<a href="https://github.com/sauloz20/batman-lego-store" aria-label="Ver código de Batman LEGO Store">Código ↗</a>
+</article>
+<article class="project" id="from-stardust">
+<div><span class="meta">Narrativa interativa</span><h3>From Stardust</h3></div>
+<div><p>Uma viagem visual das primeiras estrelas à humanidade, organizada em capítulos que o visitante percorre pela página.</p><small>HTML · CSS · JavaScript</small></div>
+<a href="https://github.com/sauloz20/from-stardust" aria-label="Ver código de From Stardust">Código ↗</a>
+</article>
+<details><summary>Sites comerciais e outras demonstrações</summary><div class="links">
+<a href="https://urban-self.vercel.app/">Urban Line</a><a href="https://clinica-odontologica-e4ui.vercel.app/">Clínica Odonto+</a><a href="https://doce-sabor-rose.vercel.app/">Doce Sabor</a><a href="https://github.com/sauloz20/aurora-tech-loja">Aurora Tech</a></div></details></section>
+<section class="block formation" id="experience"><div class="wrap columns"><h2>Formação</h2><div>
+<div class="study"><span class="meta">Proz Educação</span><h3>Técnico em Desenvolvimento de Sistemas</h3><p>Em andamento · Conclusão prevista para dezembro de 2026.</p></div>
+<div class="study"><span class="meta">Harvard University · CS50</span><h3>CS50W — Web Programming with Python and JavaScript</h3><p>Em andamento.</p></div>
+<div class="study"><span class="meta">Curso de desenvolvimento web</span><h3>Rei dos Sites</h3><p>Em andamento.</p></div>
+<div class="study"><span class="meta">Cursos concluídos</span><h3>HTML, CSS, JavaScript, Java e Python</h3></div></div></div></section>
+<section class="block wrap columns"><h2>Experiência</h2><div><div class="study"><h3>Desenvolvimento web freelance</h3><p>Sites e interfaces para a web · Desde 2024.</p></div><div class="study"><h3>Prefeitura de Montes Claros</h3><p>Jovem aprendiz no setor financeiro · Janeiro de 2024 a fevereiro de 2025.</p></div></div></section>
+</main>
+<footer id="contact"><div class="wrap"><h2>Vamos conversar?</h2><div class="footlinks"><a href="https://www.linkedin.com/in/saulo-gabriel-2439a7369/">Contato pelo LinkedIn ↗</a><a href="https://github.com/sauloz20">GitHub ↗</a><a href="#home">Voltar ao início ↑</a></div></div></footer>
+<script>
+const theme = document.querySelector('#theme');
+function applyTheme(dark) {
+  document.documentElement.classList.toggle('dark', dark);
+  theme.setAttribute('aria-pressed', String(dark));
+}
+try { applyTheme(localStorage.getItem('portfolio-theme') === 'dark'); } catch {}
+theme.hidden = false;
+theme.addEventListener('click', () => {
+  const dark = !document.documentElement.classList.contains('dark');
+  applyTheme(dark);
+  try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch {}
+});
+window.addEventListener('DOMContentLoaded', () => {
+  if (!window.gsap) return;
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('h1 span', { y: 22, duration: .75, ease: 'power3.out' });
+    gsap.from('.cover', { rotation: 0, y: 12, duration: .8 });
+    if (!window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll('.project').forEach(row => {
+      gsap.from(row, { y: 16, duration: .5, scrollTrigger: { trigger: row, start: 'top 95%', once: true } });
     });
-
-    // Form validation simulation
-    const form = document.getElementById('contact-form');
-    const formMessage = document.getElementById('form-message');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const email = form.email.value.trim();
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email)) {
-        formMessage.style.color = 'red';
-        formMessage.textContent = 'Por favor, insira um email válido.';
-        return;
-      }
-
-      formMessage.style.color = 'green';
-      formMessage.textContent = 'Mensagem enviada com sucesso! (Simulação)';
-
-      form.reset();
-    });
-  </script>
-
+  });
+});
+</script>
 </body>
 </html>
