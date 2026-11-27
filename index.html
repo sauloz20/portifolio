@@ -227,6 +227,39 @@ footer .footlinks a:first-child { background:var(--white); color:var(--ink); pad
 @media(max-width:760px) { .hero-grid { min-height:0; gap:2rem } .hero h1 { font-size:clamp(4.8rem,16vw,7rem) } .atlas { max-width:420px } .ribbons i { width:145%; left:8%; top:48% } .work-grid { gap:2.2rem 1.2rem } }
 @media(max-width:600px) { .work-grid { grid-template-columns:1fr } .actions { gap:.75rem; font-size:.91rem } }
 
+
+/* Pink accents connect the introduction, project selection and contact. */
+:root { --blush:#ffb4df; --berry:#851052 }
+::selection { background:#ffb4df; color:#271125 }
+.hero .mask:nth-child(2) b { width:fit-content; background:linear-gradient(105deg,#fcfcff 8%,#ffd3ed 43%,#ff81c9 80%,#ffaad8); color:transparent; background-clip:text }
+.hero h1 .period { color:#ff9bd4 }
+.hero .ribbons i:first-child { border-bottom:clamp(14px,2.2vw,36px) solid #e547a7; box-shadow:0 8px 26px #d839958c,inset 0 -4px 6px #ffe0f3c2 }
+.hero .light-trail { background:radial-gradient(ellipse 17% 38% at 62% 63%,#d83995d9,transparent 95%),radial-gradient(ellipse 34% 9% at 49% 79%,#ff84c7c9,transparent 96%) }
+.hero .primary,.footlinks a:first-child { background:var(--blush); color:#311026 }
+.hero .primary:hover,footer .footlinks a:first-child:hover { background:#ffcee9; box-shadow:0 5px 32px #e0459b60 }
+.atlas { border-color:#ffc3e5a8 }
+.atlas .signal { color:#ff9bd5; text-shadow:0 0 8px #ef51a4 }
+.filters [aria-pressed=true] { background:var(--berry); color:white; border-color:var(--berry) }
+.plate::after { content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit; background:linear-gradient(120deg,transparent 32%,#ffb6de5c 47%,#d839956e 53%,transparent 68%); translate:-110% 0; opacity:0 }
+.project:is(:hover,:focus-within) .plate { box-shadow:0 0 0 2px var(--pink) }
+.project:is(:hover,:focus-within) .case-links button,.case-actions a:first-child { background:var(--berry); color:white }
+.case-bar { box-shadow:inset 0 -3px var(--pink) }
+.case-copy h3 { color:var(--berry) }
+.dark .case-copy h3 { color:var(--blush) }
+.formation .study { border-inline-start:4px solid var(--pink) }
+footer { background:radial-gradient(ellipse at 90% 85%,#d83995 0%,#a02270 22%,transparent 60%),linear-gradient(110deg,#03283e,#074063 72%,#0693c6) }
+footer .footlinks a:first-child { background:var(--blush); color:#311026 }
+:where(a,button,summary):focus-visible { outline:3px solid #ff8ccc; outline-offset:4px; box-shadow:0 0 0 2px #301427 }
+@media(prefers-reduced-motion:no-preference) {
+ .project:is(:hover,:focus-within) .plate::after { animation:project-glint .72s ease-out }
+ @keyframes project-glint { 0% { opacity:0; translate:-100% 0 } 25%,70% {opacity:.95} 100% { opacity:0; translate:100% 0 } }
+ @supports (animation-timeline:scroll()) {
+  body::before { content:''; position:fixed; z-index:5; inset:0 0 auto; height:3px; pointer-events:none; background:var(--pink); transform-origin:left; animation:reading-progress linear both; animation-timeline:scroll() }
+  @keyframes reading-progress { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+ }
+}
+@media(forced-colors:active) { .hero .mask:nth-child(2) b { color:CanvasText } }
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
